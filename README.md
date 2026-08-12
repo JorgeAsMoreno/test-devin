@@ -1,37 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# People Admin
 
-## Getting Started
+Internal frontend application for the People team: employee/user management with
+search, filtering, sorting, server-side pagination, details and CRUD.
 
-First, run the development server:
+This repository is **frontend only**. The backend lives in a separate repository
+and will run on AWS Lambda. See [`docs/architecture.md`](docs/architecture.md).
+
+## Requirements
+
+- Node.js >= 20.9
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The app runs at http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script                 | Purpose                                  |
+| ---------------------- | ---------------------------------------- |
+| `npm run dev`          | Development server                       |
+| `npm run build`        | Production build                         |
+| `npm start`            | Serve the production build               |
+| `npm run lint`         | ESLint (type-aware, no warnings allowed) |
+| `npm run typecheck`    | `tsc --noEmit`                           |
+| `npm run format`       | Prettier write                           |
+| `npm run format:check` | Prettier check                           |
+| `npm run verify`       | format:check + lint + typecheck + build  |
 
-## Learn More
+`npm run verify` is what CI runs; a pre-commit hook (husky + lint-staged) runs
+ESLint and Prettier on staged files.
 
-To learn more about Next.js, take a look at the following resources:
+## Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Copy `.env.example` to `.env.local`. Variables prefixed with `NEXT_PUBLIC_` are
+inlined into the browser bundle — never put secrets in them. Everything else is
+server-only and is read exclusively by Route Handlers.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Conventions
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# test-devin
+- No `src/` directory.
+- Server Components by default; `"use client"` only where interactivity requires it.
+- Server state in TanStack Query, URL state in search params, global UI state in
+  Zustand, everything else in React local state.
+- Route Handlers are a thin security/proxy layer, never a second backend.
