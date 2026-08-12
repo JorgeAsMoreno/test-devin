@@ -1,0 +1,17 @@
+@use "styles/mixins" as *;
+
+.input {
+  @include control-base;
+
+  width: 100%;
+  height: var(--control-height-md);
+  padding-inline: var(--space-3);
+
+  &::placeholder {
+    color: var(--color-foreground-muted);
+  }
+}
+
+.invalid {
+  border-color: var(--color-danger);
+}

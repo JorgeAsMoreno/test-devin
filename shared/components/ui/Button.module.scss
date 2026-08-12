@@ -1,0 +1,54 @@
+@use "styles/mixins" as *;
+
+.button {
+  @include control-base;
+
+  justify-content: center;
+  height: var(--control-height-md);
+  padding-inline: var(--space-4);
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--color-surface-hover);
+  }
+}
+
+.sm {
+  height: var(--control-height-sm);
+  padding-inline: var(--space-3);
+  font-size: var(--text-xs);
+}
+
+.md {
+  font-size: var(--text-sm);
+}
+
+.primary {
+  border-color: transparent;
+  background: var(--color-accent);
+  color: var(--color-foreground-inverted);
+
+  &:hover:not(:disabled) {
+    background: var(--color-accent-hover);
+  }
+}
+
+.secondary {
+  background: var(--color-background);
+}
+
+.ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.danger {
+  border-color: transparent;
+  background: var(--color-danger);
+  color: var(--color-foreground-inverted);
+
+  &:hover:not(:disabled) {
+    background: var(--color-danger-hover);
+  }
+}

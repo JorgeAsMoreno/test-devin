@@ -1,0 +1,14 @@
+@use "styles/mixins" as *;
+
+.select {
+  @include control-base;
+
+  width: 100%;
+  height: var(--control-height-md);
+  padding-inline: var(--space-3);
+  cursor: pointer;
+}
+
+.invalid {
+  border-color: var(--color-danger);
+}

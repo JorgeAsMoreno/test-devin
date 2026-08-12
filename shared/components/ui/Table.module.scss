@@ -1,0 +1,42 @@
+@use "styles/mixins" as *;
+
+.scroll {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.caption {
+  @include visually-hidden;
+}
+
+.thead {
+  background: var(--color-surface);
+}
+
+.tr {
+  border-bottom: 1px solid var(--color-border);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.th,
+.td {
+  padding: var(--space-3) var(--space-4);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.th {
+  font-weight: 600;
+  color: var(--color-foreground-muted);
+  white-space: nowrap;
+}

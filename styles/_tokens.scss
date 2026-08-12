@@ -1,0 +1,99 @@
+// Design tokens. Exposed as CSS custom properties so they are available to
+// component modules, inline styles and the dark scheme override.
+
+:root {
+  color-scheme: light;
+
+  --color-background: #ffffff;
+  --color-surface: #f7f8fa;
+  --color-surface-hover: #eef0f4;
+  --color-border: #e3e5e9;
+  --color-border-strong: #c8ccd4;
+  --color-foreground: #16181d;
+  --color-foreground-muted: #5c626e;
+  --color-foreground-inverted: #ffffff;
+
+  --color-accent: #2d5bd7;
+  --color-accent-hover: #2449ad;
+  --color-accent-subtle: #eaf0ff;
+
+  --color-danger: #c0332b;
+  --color-danger-hover: #9c2823;
+  --color-danger-subtle: #fdecea;
+
+  --color-success: #1f7a4d;
+  --color-success-subtle: #e7f5ee;
+
+  --color-warning: #9a6207;
+  --color-warning-subtle: #fdf3e2;
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgb(16 18 22 / 8%);
+  --shadow-md: 0 8px 24px rgb(16 18 22 / 12%);
+
+  --control-height-sm: 32px;
+  --control-height-md: 40px;
+
+  --focus-ring: 2px solid var(--color-accent);
+  --transition-fast: 120ms ease;
+
+  --z-dialog: 100;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --color-background: #101216;
+    --color-surface: #181b21;
+    --color-surface-hover: #21252d;
+    --color-border: #2a2e37;
+    --color-border-strong: #3d434f;
+    --color-foreground: #ecedf0;
+    --color-foreground-muted: #9aa1ae;
+    --color-foreground-inverted: #101216;
+
+    --color-accent: #6f97ff;
+    --color-accent-hover: #8aabff;
+    --color-accent-subtle: #1b2436;
+
+    --color-danger: #f0736a;
+    --color-danger-hover: #f68b83;
+    --color-danger-subtle: #33211f;
+
+    --color-success: #5fc08c;
+    --color-success-subtle: #17291f;
+
+    --color-warning: #e0a952;
+    --color-warning-subtle: #2b2317;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+    --shadow-md: 0 8px 24px rgb(0 0 0 / 50%);
+  }
+}
