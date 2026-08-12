@@ -8,7 +8,7 @@ and will run on AWS Lambda. See [`docs/architecture.md`](docs/architecture.md).
 
 ## Requirements
 
-- Node.js >= 20.9
+- Node.js >= 20.17
 
 ## Getting started
 
